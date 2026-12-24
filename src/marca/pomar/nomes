@@ -1,0 +1,46 @@
+# Pacote de marca "pomar" (o padrão público). Formato: chave=valor, uma por linha; # comenta.
+# chave.genero=m|f decide as contrações ("na Bússola", "da Feira"). Chave ausente: vale o nome do Pomar.
+# Arquivos do pacote: logo.svg (fill=currentColor); opcionais: Logo.qml (logotipo do menu da barra), grub-fundo.jpg.
+
+pacote=pomar
+
+# Apps e lugares
+arquivos=Bússola
+arquivos.genero=f
+finder=Bússola
+finder.genero=f
+launchpad=Colheita
+launchpad.genero=f
+appstore=Feira
+appstore.genero=f
+timemachine=Ampulheta
+timemachine.genero=f
+photobooth=Espelho
+photobooth.genero=m
+spotlight=Farol
+spotlight.genero=m
+missioncontrol=Panorama
+missioncontrol.genero=m
+sobre=Sobre Este Pomar
+
+# O computador ("O app será removido deste computador")
+computador=computador
+computador.genero=m
+maquina=computador
+maquina.genero=m
+
+# Palavras de busca dos atalhos (X-Pomar-Keywords) e outros textos
+palavras.timemachine=ampulheta;máquina do tempo;
+palavras.photobooth=espelho;
+palavras.musica=biblioteca;
+estilo.ajustes=com uma janela simples de Ajustes
+plasmoide.menumaca.nome=Menu do Sistema
+plasmoide.menumaca.descricao=Menu do sistema na barra superior, com o logotipo da marca
+plymouth.nome=Pomar OS
+plymouth.descricao=Logotipo e barra de progresso
+
+# Sistema: nome no os-release, em Configurações ▸ Sobre e no GRUB
+sistema.nome=Pomar OS
+sistema.versao=1.0
+grub.distribuidor=Pomar OS
+# textos do menu do GRUB em português: arquivo grub-textos.pt_BR (usado se o idioma do sistema for pt_BR)

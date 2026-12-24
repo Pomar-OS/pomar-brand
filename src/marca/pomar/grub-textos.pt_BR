@@ -1,0 +1,7 @@
+# Textos do menu do GRUB (10_linux) em português, msgid=tradução. Compilados em grub.mo pelo aplicar-marca.sh.
+Advanced options for %s=Opções avançadas do %s
+%s, with Linux %s=%s, com o kernel %s
+%s, with Linux %s (%s)=%s, com o kernel %s (%s)
+recovery mode=modo de recuperação
+Loading Linux %s ...=Carregando o Linux %s...
+Loading initial ramdisk ...=Carregando o disco inicial em memória...
