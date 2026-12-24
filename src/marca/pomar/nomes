@@ -9,6 +9,10 @@ arquivos=Celeiro
 arquivos.genero=m
 finder=Celeiro
 finder.genero=m
+editor=Editor de Texto
+editor.genero=m
+stagemanager=Palco
+stagemanager.genero=m
 launchpad=Colheita
 launchpad.genero=f
 appstore=Feira
@@ -41,6 +45,10 @@ plymouth.descricao=Logotipo e barra de progresso
 
 # Sistema: nome no os-release, em Configurações ▸ Sobre e no GRUB
 sistema.nome=Pomar OS
-sistema.versao=1.1.1
+sistema.versao=1.2
 grub.distribuidor=Pomar OS
 # textos do menu do GRUB em português: arquivo grub-textos.pt_BR (usado se o idioma do sistema for pt_BR)
+
+# Plano de fundo padrão das instalações novas (id de um pacote em /usr/share/wallpapers). Sem a chave: MacTahoe,
+# no modo Automático (claro/escuro com o Modo Escuro). Lido por macbook-fundo.
+# TODO: apontar para um dos pacotes Pomar-* quando o pacote de fundos estiver pronto, ex.: fundo.padrao=Pomar-Pomar

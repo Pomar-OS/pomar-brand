@@ -100,13 +100,14 @@ render(){ # svg cor altura saída: o logotipo numa cor, recortado, com a altura 
   rm -rf "$t"
 }
 
-# Pacote: o pedido, ou o ativo instalado, ou o do repositório com o mesmo nome, ou o Pomar
+# Pacote: o pedido, ou o do repositório com o nome do ativo (mais novo que a cópia instalada), ou a cópia
+# instalada (pacote de fora do repositório), ou o Pomar
 # ($MARCA, se definido: a pasta de um pacote ou o nome de um pacote ao lado deste script)
 if [ -z "$DIR" ] && [ -n "${MARCA:-}" ]; then
   if [ -f "$MARCA/nomes" ]; then DIR=$MARCA; elif [ -f "$AQUI/${MARCA##*/}/nomes" ]; then DIR=$AQUI/${MARCA##*/}; fi
 fi
 if [ -z "$DIR" ]; then
-  for DIR in "$BASE/$(ativa)" "$AQUI/$(ativa)" "$AQUI/pomar"; do [ -f "$DIR/nomes" ] && break; done
+  for DIR in "$AQUI/$(ativa)" "$BASE/$(ativa)" "$AQUI/pomar"; do [ -f "$DIR/nomes" ] && break; done
 fi
 DIR=$(cd "$DIR" && pwd)
 [ -f "$DIR/nomes" ] || { echo "ERRO: $DIR não é um pacote de marca (falta o arquivo nomes)" >&2; exit 1; }
