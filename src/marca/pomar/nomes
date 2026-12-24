@@ -1,30 +1,56 @@
 # Pacote de marca "pomar" (o padrão público). Formato: chave=valor, uma por linha; # comenta.
-# chave.genero=m|f decide as contrações ("no Celeiro", "da Feira"). Chave ausente: vale o nome do Pomar.
+# chave.genero=m|f|mp|fp (masculino, feminino e os plurais) decide as contrações ("nos Arquivos", "da Loja").
+# Chave ausente: vale o nome do Pomar. Nomes curtos, que dizem o que o app faz; "Pomar + nome" só no GitHub.
 # Arquivos do pacote: logo.svg (fill=currentColor); opcionais: Logo.qml (logotipo do menu da barra), grub-fundo.jpg.
 
 pacote=pomar
 
 # Apps e lugares
-arquivos=Celeiro
-arquivos.genero=m
-finder=Celeiro
-finder.genero=m
+arquivos=Arquivos
+arquivos.genero=mp
+finder=Arquivos
+finder.genero=mp
 editor=Editor de Texto
 editor.genero=m
+mail=Correio
+mail.genero=m
+contatos=Contatos
+contatos.genero=m
+contatos.en=Contacts
+bilhetes=Bilhetes
+bilhetes.genero=m
+palavras.bilhetes=bilhete;
+gravador=Gravador
+gravador.genero=m
+palavras.gravador=memos de voz;voice memos;
+gravador.en=Recorder
+livros=Livros
+livros.genero=m
+palavras.livros=livros;leitor;
+livros.en=Books
+fontes=Fontes
+medidorcores=Medidor de Cores
+medidorcores.genero=m
+medidorcores.en=Color Meter
+palavras.medidorcores=conta-gotas;pipeta;digital color meter;
+podcasts=Podcasts
+podcasts.genero=m
+fontes.genero=fp
+fontes.en=Fonts
 stagemanager=Palco
 stagemanager.genero=m
-launchpad=Colheita
-launchpad.genero=f
-appstore=Feira
+launchpad=Apps
+launchpad.genero=mp
+appstore=Loja
 appstore.genero=f
-timemachine=Ampulheta
-timemachine.genero=f
-photobooth=Espelho
-photobooth.genero=m
-spotlight=Farol
-spotlight.genero=m
-missioncontrol=Panorama
-missioncontrol.genero=m
+timemachine=Backup
+timemachine.genero=m
+photobooth=Câmera
+photobooth.genero=f
+spotlight=Busca
+spotlight.genero=f
+missioncontrol=Janelas
+missioncontrol.genero=fp
 sobre=Sobre Este Pomar
 
 # O computador ("O app será removido deste computador")
@@ -34,8 +60,8 @@ maquina=computador
 maquina.genero=m
 
 # Palavras de busca dos atalhos (X-Pomar-Keywords) e outros textos
-palavras.timemachine=ampulheta;máquina do tempo;
-palavras.photobooth=espelho;
+palavras.timemachine=máquina do tempo;cópia de segurança;
+palavras.photobooth=cabine de fotos;efeitos;
 palavras.musica=biblioteca;
 estilo.ajustes=com uma janela simples de Ajustes
 plasmoide.menumaca.nome=Menu do Sistema
@@ -45,7 +71,7 @@ plymouth.descricao=Logotipo e barra de progresso
 
 # Sistema: nome no os-release, em Configurações ▸ Sobre e no GRUB
 sistema.nome=Pomar OS
-sistema.versao=1.2
+sistema.versao=1.3
 grub.distribuidor=Pomar OS
 # textos do menu do GRUB em português: arquivo grub-textos.pt_BR (usado se o idioma do sistema for pt_BR)
 
