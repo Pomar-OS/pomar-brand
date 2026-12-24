@@ -41,6 +41,6 @@ plymouth.descricao=Logotipo e barra de progresso
 
 # Sistema: nome no os-release, em Configurações ▸ Sobre e no GRUB
 sistema.nome=Pomar OS
-sistema.versao=1.1
+sistema.versao=1.1.1
 grub.distribuidor=Pomar OS
 # textos do menu do GRUB em português: arquivo grub-textos.pt_BR (usado se o idioma do sistema for pt_BR)
