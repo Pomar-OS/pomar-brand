@@ -1,14 +1,14 @@
 # Pacote de marca "pomar" (o padrão público). Formato: chave=valor, uma por linha; # comenta.
-# chave.genero=m|f decide as contrações ("na Bússola", "da Feira"). Chave ausente: vale o nome do Pomar.
+# chave.genero=m|f decide as contrações ("no Celeiro", "da Feira"). Chave ausente: vale o nome do Pomar.
 # Arquivos do pacote: logo.svg (fill=currentColor); opcionais: Logo.qml (logotipo do menu da barra), grub-fundo.jpg.
 
 pacote=pomar
 
 # Apps e lugares
-arquivos=Bússola
-arquivos.genero=f
-finder=Bússola
-finder.genero=f
+arquivos=Celeiro
+arquivos.genero=m
+finder=Celeiro
+finder.genero=m
 launchpad=Colheita
 launchpad.genero=f
 appstore=Feira
@@ -41,6 +41,6 @@ plymouth.descricao=Logotipo e barra de progresso
 
 # Sistema: nome no os-release, em Configurações ▸ Sobre e no GRUB
 sistema.nome=Pomar OS
-sistema.versao=1.0.1
+sistema.versao=1.1
 grub.distribuidor=Pomar OS
 # textos do menu do GRUB em português: arquivo grub-textos.pt_BR (usado se o idioma do sistema for pt_BR)
