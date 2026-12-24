@@ -1,0 +1,6 @@
+# Ícones do tema MacTahoe que trazem o logotipo da Apple, trocados no pacote pomar (ver aplicar-marca.sh, parte 6).
+# nome=outro: o ícone `outro` do mesmo tema; nome=@logo: o logotipo deste pacote.
+gnome-disks=drive-harddisk
+gnome-disk-utility=drive-harddisk
+computer=computer-laptop
+start-here=@logo

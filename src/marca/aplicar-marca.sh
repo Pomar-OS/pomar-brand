@@ -4,7 +4,7 @@
 #
 # Uso (root):
 #   aplicar-marca.sh <pasta-do-pacote>          instala o pacote e aplica tudo
-#   aplicar-marca.sh [--so PARTE] [pasta]        só uma parte: nomes | boot | grub | sistema (sem pasta: o pacote ativo)
+#   aplicar-marca.sh [--so PARTE] [pasta]        só uma parte: nomes | boot | grub | sistema | icones (sem pasta: o pacote ativo)
 #   --sem-atualizar                              não roda update-initramfs nem update-grub (a etapa que chamou roda)
 #   --remover                                    tira a marca do sistema (os-release, Sobre, gancho do apt, idiomas do GRUB)
 #
@@ -34,6 +34,37 @@ if [ -z "$RAIZ" ] && [ "$(id -u)" != 0 ]; then
 fi
 [ -z "$RAIZ" ] || ATUALIZAR=
 
+# Ícones do tema trocados pela marca (parte "icones"): os originais ficam em $BASE/.icones-originais e voltam
+# quando o pacote não pede a troca (a marca apple) ou com --remover. Só volta o que ainda tem a nossa assinatura:
+# se o tema foi reinstalado por cima, o arquivo novo do tema fica.
+ICONES_TEMA=$RAIZ/usr/share/icons
+SINAL_ICONE='<!-- pomar-marca -->'
+icones_restaurar(){
+  local lista=$BASE/.icones orig=$BASE/.icones-originais t
+  if [ -f "$lista" ]; then
+    while read -r t; do
+      [ -n "$t" ] || continue
+      if [ -e "$orig/$t" ] || [ -L "$orig/$t" ]; then
+        if [ -f "$ICONES_TEMA/$t" ] && tail -1 "$ICONES_TEMA/$t" | grep -qF "$SINAL_ICONE"; then
+          rm -f "$ICONES_TEMA/$t"; cp -a "$orig/$t" "$ICONES_TEMA/$t"
+        fi
+      fi
+    done < "$lista"
+    ICONES_MUDOU=1
+    echo "marca: ícones originais do tema de volta"
+  fi
+  rm -rf "$lista" "$orig"
+}
+icones_cache(){
+  local d
+  # O cache de ícones do KDE (por usuário) não percebe arquivo trocado dentro do tema: sai e é refeito no próximo uso
+  rm -f "$RAIZ"/home/*/.cache/icon-cache.kcache "$RAIZ"/root/.cache/icon-cache.kcache 2>/dev/null || true
+  for d in "$ICONES_TEMA"/MacTahoe*/; do
+    [ -d "$d" ] || continue
+    [ -f "$d/icon-theme.cache" ] && command -v gtk-update-icon-cache >/dev/null && gtk-update-icon-cache -qf "$d" 2>/dev/null || true
+  done
+}
+
 # --remover: desfaz só o que este script gerou (cada arquivo é conferido pela assinatura antes de sair).
 # A tela de boot e o tema do GRUB saem pelas etapas 56 e 55 (--remover), que o ./instalar --remover roda antes.
 if [ -n "$REMOVER" ]; then
@@ -49,6 +80,7 @@ if [ -n "$REMOVER" ]; then
   if [ -f "$BASE/.grub-icones" ] && [ -d "$RAIZ/boot/grub/themes/whitesur/icons" ]; then
     while read -r i; do [ -n "$i" ] && rm -f "$RAIZ/boot/grub/themes/whitesur/icons/$i"; done < "$BASE/.grub-icones"
   fi
+  icones_restaurar; [ -z "${ICONES_MUDOU:-}" ] || icones_cache
   rm -rf "$BASE" "$(dirname "$ETC")" "$RAIZ/usr/local/sbin/pomar-marca"
   rmdir "$RAIZ/usr/local/share/pomar" 2>/dev/null || true
   # o GRUB do Ubuntu tira o nome do menu do NAME do /etc/os-release: refaz o menu com o nome original
@@ -337,6 +369,43 @@ if parte sistema; then
     fi
     if [ -f "$KCM" ] && head -1 "$KCM" | grep -q '^# pomar-marca'; then rm -f "$KCM"; fi
     rm -f "$GANCHO"
+  fi
+fi
+
+# 6) Ícones do tema (MacTahoe) que trazem o logotipo de outra marca: o arquivo `icones` do pacote diz, um por linha,
+#    `nome=outro` (usa o ícone `outro` do mesmo tema, no mesmo tamanho) ou `nome=@logo` (o logotipo do pacote, na cor
+#    do ícone original). Sem o arquivo, os ícones originais do tema voltam.
+if parte icones; then
+  icones_restaurar >/dev/null
+  if [ -f "$DIR/icones" ] && ls -d "$ICONES_TEMA"/MacTahoe*/ >/dev/null 2>&1; then
+    mkdir -p "$BASE/.icones-originais"; : > "$BASE/.icones"; n=0
+    while IFS='=' read -r nome alvo; do
+      nome=${nome// /}; alvo=${alvo// /}
+      case "$nome" in ''|\#*) continue;; esac
+      while read -r f; do
+        rel=${f#"$ICONES_TEMA"/}; tema=${rel%%/*}; tam=$(basename "$(dirname "$f")")
+        if [ "$alvo" = @logo ]; then
+          cor=$(grep -oE 'fill(:|=")#[0-9a-fA-F]{3,6}' "$f" | grep -oE '#[0-9a-fA-F]+' | head -1 || true)
+          novo=$(sed "s/currentColor/${cor:-#333333}/g" "$DIR/logo.svg")
+        else
+          src=
+          for c in "$ICONES_TEMA/$tema"/*/"$tam/$alvo.svg" "$ICONES_TEMA/MacTahoe"/*/"$tam/$alvo.svg" \
+                   "$ICONES_TEMA/$tema"/*/scalable/"$alvo.svg" "$ICONES_TEMA/MacTahoe"/*/scalable/"$alvo.svg"; do
+            [ -e "$c" ] && { src=$c; break; }
+          done
+          [ -n "$src" ] || continue
+          novo=$(cat "$src")
+        fi
+        mkdir -p "$BASE/.icones-originais/$(dirname "$rel")"
+        cp -a "$f" "$BASE/.icones-originais/$rel"
+        rm -f "$f"; printf '%s\n%s\n' "$novo" "$SINAL_ICONE" > "$f"; chmod 644 "$f"
+        echo "$rel" >> "$BASE/.icones"; n=$((n + 1))
+      done < <(find "$ICONES_TEMA"/MacTahoe*/ -name "$nome.svg" \( -type f -o -type l \) 2>/dev/null | sort)
+    done < "$DIR/icones"
+    icones_cache
+    echo "marca: $n ícones do tema trocados"
+  elif [ -n "${ICONES_MUDOU:-}" ]; then
+    icones_cache
   fi
 fi
 
