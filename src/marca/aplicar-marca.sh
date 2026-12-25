@@ -9,7 +9,7 @@
 #   --remover                                    tira a marca do sistema (os-release, Sobre, gancho do apt, idiomas do GRUB)
 #
 # Pacote: pasta com `nomes` (chave=valor; ver marca/pomar/nomes), `logo.svg` (fill=currentColor) e, opcionais,
-# `Logo.qml` (logotipo do menu da barra) e `grub-fundo.jpg` (fundo do GRUB).
+# `Logo.qml` (logotipo do menu da barra) e `grub-fundo.jpg` (fundo do GRUB). Pasta opcional `sons/`: os sons do sistema da marca.
 # Instalado em /usr/local/share/pomar/marca/<pacote>/ (o link `atual` aponta para ele); o nome fica em /etc/pomar/marca.
 # RAIZ=/outra/raiz: aplica numa raiz falsa (testes); só as partes de arquivos, sem initramfs/GRUB.
 set -euo pipefail
@@ -114,23 +114,64 @@ DIR=$(cd "$DIR" && pwd)
 NOME=$(ler "$DIR" pacote); NOME=${NOME:-$(basename "$DIR")}; NOME=${NOME//\//}
 [ -f "$DIR/logo.svg" ] || { echo "ERRO: $DIR sem logo.svg" >&2; exit 1; }
 
+# Arquivos do pacote (sem os .py, que são receitas e geradores) e a pasta sons/ (os sons do sistema da marca:
+# .oga e sons.json, gerados por som/gerar-sons.py; o tema "pomar" em /usr/local/share/sounds aponta para atual/sons)
+copiar_pacote(){
+  ( cd "$1" && find . -maxdepth 1 -type f ! -name '*.py' ! -name '*.pyc' -exec cp -p {} "$2/" \; )
+  if [ -d "$1/sons" ]; then
+    ( cd "$1" && find sons -type f \( -name '*.oga' -o -name 'sons.json' \) -print0 | \
+        while IFS= read -r -d '' f; do install -Dpm644 "$f" "$2/$f"; done )
+  fi
+  # sons-originais/: os sons do próprio macOS do dono (só no repositório privado, marca apple), no lugar dos
+  # sintetizados e com o mesmo nivelamento; sem numpy/ffmpeg ou com erro, ficam os sintetizados
+  if [ -f "$1/sons-originais/sons-mac.tar.xz" ]; then
+    install -Dpm644 "$1/sons-originais/sons-mac.tar.xz" "$2/sons-originais/sons-mac.tar.xz"
+    local imp; imp=$(cd "$AQUI/../som" 2>/dev/null && pwd)/importar-originais.py
+    if [ -f "$imp" ]; then
+      python3 "$imp" "$2/sons-originais/sons-mac.tar.xz" "$2/sons" || echo "marca: sons originais não importados (ficam os sintetizados)" >&2
+    fi
+  fi
+  # apps/: atalhos (.desktop) e ícones que só esta marca traz (ex.: web apps da versão pessoal)
+  if [ -d "$1/apps" ]; then
+    ( cd "$1" && find apps -maxdepth 1 -type f \( -name '*.desktop' -o -name '*.svg' -o -name '*.png' \) -print0 | \
+        while IFS= read -r -d '' f; do install -Dpm644 "$f" "$2/$f"; done )
+  fi
+}
+
+# Atalhos da marca ativa em /usr/local/share/applications; os de outra marca (lista em .apps) saem
+APPS_DIR=/usr/local/share/applications
+aplicar_apps(){
+  local lista=$BASE/.apps f n
+  if [ -f "$lista" ]; then
+    while IFS= read -r n; do [ -n "$n" ] && [ ! -f "$1/apps/$n" ] && rm -f "$APPS_DIR/$n"; done < "$lista"
+  fi
+  : > "$lista.novo"
+  for f in "$1"/apps/*.desktop; do
+    [ -f "$f" ] || continue
+    n=$(basename "$f"); install -Dm644 "$f" "$APPS_DIR/$n"; echo "$n" >> "$lista.novo"
+  done
+  mv "$lista.novo" "$lista"
+  command -v update-desktop-database >/dev/null && update-desktop-database -q "$APPS_DIR" 2>/dev/null || true
+}
+
 # 1) Instala o pacote (só no modo completo)
 if [ -z "$SO" ]; then
   mkdir -p "$BASE" "$(dirname "$ETC")"
   if [ "$DIR" != "$BASE/$NOME" ]; then
     rm -rf "$BASE/$NOME.novo"; mkdir -p "$BASE/$NOME.novo"
-    ( cd "$DIR" && find . -maxdepth 1 -type f ! -name '*.py' ! -name '*.pyc' -exec cp -p {} "$BASE/$NOME.novo/" \; )
+    copiar_pacote "$DIR" "$BASE/$NOME.novo"
     rm -rf "$BASE/$NOME"; mv "$BASE/$NOME.novo" "$BASE/$NOME"
   fi
   # O Pomar fica sempre instalado: é o padrão das chaves que faltam
   if [ "$NOME" != pomar ] && [ -f "$AQUI/pomar/nomes" ] && [ "$AQUI/pomar" != "$BASE/pomar" ]; then
     rm -rf "$BASE/pomar"; mkdir -p "$BASE/pomar"
-    ( cd "$AQUI/pomar" && find . -maxdepth 1 -type f ! -name '*.py' ! -name '*.pyc' -exec cp -p {} "$BASE/pomar/" \; )
+    copiar_pacote "$AQUI/pomar" "$BASE/pomar"
   fi
   chmod -R a+rX "$BASE"
   [ "$(cat "$ETC" 2>/dev/null)" = "$NOME" ] || { echo "$NOME" > "$ETC.novo"; mv "$ETC.novo" "$ETC"; }
   ln -sfn "$NOME" "$BASE/atual"
   DIR=$BASE/$NOME
+  [ -n "$RAIZ" ] || aplicar_apps "$DIR"
   # Módulo Python dos apps e este script (o gancho do apt o chama de novo)
   if [ -z "$RAIZ" ]; then
     PY=$(python3 -c 'import sys; print(f"/usr/local/lib/python3.{sys.version_info.minor}/dist-packages")')

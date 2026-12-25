@@ -1,0 +1,136 @@
+{
+ "nome": "Pomar",
+ "alerta_padrao": "orvalho",
+ "alertas": [
+  {
+   "id": "orvalho",
+   "nome": "Orvalho"
+  },
+  {
+   "id": "bolha",
+   "nome": "Bolha"
+  },
+  {
+   "id": "brisa",
+   "nome": "Brisa"
+  },
+  {
+   "id": "cristal",
+   "nome": "Cristal"
+  },
+  {
+   "id": "eco",
+   "nome": "Eco"
+  },
+  {
+   "id": "fagulha",
+   "nome": "Fagulha"
+  },
+  {
+   "id": "gota",
+   "nome": "Gota"
+  },
+  {
+   "id": "graveto",
+   "nome": "Graveto"
+  },
+  {
+   "id": "grave",
+   "nome": "Grave"
+  },
+  {
+   "id": "grilo",
+   "nome": "Grilo"
+  },
+  {
+   "id": "marimba",
+   "nome": "Marimba"
+  },
+  {
+   "id": "pio",
+   "nome": "Pio"
+  },
+  {
+   "id": "seixo",
+   "nome": "Seixo"
+  },
+  {
+   "id": "sino",
+   "nome": "Sino"
+  }
+ ],
+ "alarme_padrao": "despertar",
+ "alarmes": [
+  {
+   "id": "despertar",
+   "nome": "Despertar"
+  },
+  {
+   "id": "alvorada",
+   "nome": "Alvorada"
+  },
+  {
+   "id": "campanario",
+   "nome": "Campanário"
+  },
+  {
+   "id": "cascata",
+   "nome": "Cascata"
+  },
+  {
+   "id": "colmeia",
+   "nome": "Colmeia"
+  },
+  {
+   "id": "mare",
+   "nome": "Maré"
+  },
+  {
+   "id": "sabia",
+   "nome": "Sabiá"
+  },
+  {
+   "id": "vagalume",
+   "nome": "Vaga-lume"
+  }
+ ],
+ "eventos": [
+  "alarm-clock-elapsed",
+  "audio-volume-change",
+  "battery-caution",
+  "battery-low",
+  "bell",
+  "bell-terminal",
+  "camera-shutter",
+  "chess-capture",
+  "chess-check",
+  "chess-move",
+  "complete",
+  "countdown-tick",
+  "desktop-login",
+  "desktop-logout",
+  "device-added",
+  "device-removed",
+  "dialog-error",
+  "dialog-information",
+  "dialog-question",
+  "dialog-warning",
+  "dock-poof",
+  "mail-no-new",
+  "message-new-email",
+  "message-new-instant",
+  "message-sent-email",
+  "power-plug",
+  "power-unplug",
+  "record-start",
+  "record-stop",
+  "reminder-due",
+  "screen-capture",
+  "service-login",
+  "service-logout",
+  "trash-empty",
+  "trash-move",
+  "window-attention"
+ ],
+ "inicializacao": "inicializacao.oga"
+}

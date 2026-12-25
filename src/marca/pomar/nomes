@@ -10,6 +10,8 @@ arquivos=Arquivos
 arquivos.genero=mp
 finder=Arquivos
 finder.genero=mp
+dock=Dock
+dock.genero=f
 editor=Editor de Texto
 editor.genero=m
 mail=Correio
@@ -71,7 +73,7 @@ plymouth.descricao=Logotipo e barra de progresso
 
 # Sistema: nome no os-release, em Configurações ▸ Sobre e no GRUB
 sistema.nome=Pomar OS
-sistema.versao=1.3
+sistema.versao=1.4
 grub.distribuidor=Pomar OS
 # textos do menu do GRUB em português: arquivo grub-textos.pt_BR (usado se o idioma do sistema for pt_BR)
 
