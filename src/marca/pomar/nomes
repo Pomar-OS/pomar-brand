@@ -54,14 +54,14 @@ spotlight.genero=f
 missioncontrol=Janelas
 missioncontrol.genero=fp
 sobre=Sobre Este Pomar
-# Compartilhar: o Tossbox (envio de arquivos por perto, compatível com o LocalSend), app padrão do sistema.
-# .item: o nome no menu Compartilhar ▸ do Arquivos e da Mesa; .icone: o ícone do atalho (tema ou caminho)
-compartilhar=Compartilhar
+# Compartilhar: o Tossbox (envio de arquivos por perto, compatível com o LocalSend), app padrão do sistema, com o
+# nome oficial. .item: o nome no menu Compartilhar ▸ do Arquivos e da Mesa; .icone: o ícone do atalho (tema ou caminho)
+compartilhar=Tossbox
 compartilhar.genero=m
-compartilhar.en=Share
-compartilhar.item=Aparelhos por Perto
+compartilhar.en=Tossbox
+compartilhar.item=Tossbox
 compartilhar.icone=tossbox
-palavras.compartilhar=compartilhar;por perto;
+palavras.compartilhar=compartilhar;por perto;aparelhos por perto;
 
 # O computador ("O app será removido deste computador")
 computador=computador
